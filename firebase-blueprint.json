@@ -1,0 +1,55 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "email": { "type": "string" },
+        "lastSeen": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Represents a friend connection between two users",
+      "type": "object",
+      "properties": {
+        "users": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string", "enum": ["pending", "accepted"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["users", "status", "createdAt"]
+    },
+    "SoundEvent": {
+      "title": "SoundEvent",
+      "description": "A sound sent from one user to another",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string" },
+        "toUid": { "type": "string" },
+        "soundId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "fromName": { "type": "string" }
+      },
+      "required": ["fromUid", "toUid", "soundId", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "The user's profile"
+    },
+    "/friendships/{friendshipId}": {
+      "schema": "Friendship",
+      "description": "Connection between two users. friendshipId is deterministic (uid1_uid2 sorted)"
+    },
+    "/soundEvents/{eventId}": {
+      "schema": "SoundEvent",
+      "description": "Individual sound triggers"
+    }
+  }
+}
